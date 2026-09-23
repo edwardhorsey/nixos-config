@@ -5,6 +5,14 @@
   ...
 }:
 
+let
+  physicalInterface = "ens18";
+  vpnService = "wg-quick-proton.service";
+  vpnOrderedService = {
+    wants = [ vpnService ];
+    after = [ vpnService ];
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -38,6 +46,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   networking.hostName = "oscar";
   networking.dhcpcd.wait = "ipv4";
+  services.openssh.openFirewall = false;
 
   environment.systemPackages = with pkgs; [
     beets
@@ -64,7 +73,7 @@
     enable = true;
     user = "ned";
     group = "nas-users";
-    openFirewall = true;
+    openFirewall = false;
     configFile = null;
     allowConfigWrite = false;
     secretFiles = [ config.age.secrets."oscar-sabnzbd-config".path ];
@@ -150,10 +159,13 @@
     };
   };
 
-  systemd.services.sabnzbd.unitConfig.RequiresMountsFor = [ "/mnt/jas" ];
+  systemd.services.sabnzbd = vpnOrderedService // {
+    unitConfig.RequiresMountsFor = [ "/mnt/jas" ];
+  };
 
   services.slskd = {
     enable = true;
+    openFirewall = false;
     user = "ned";
     group = "nas-users";
     domain = null;
@@ -172,7 +184,7 @@
     };
   };
 
-  systemd.services.slskd = {
+  systemd.services.slskd = vpnOrderedService // {
     unitConfig = {
       RequiresMountsFor = [
         "/mnt/jas"
@@ -191,58 +203,64 @@
 
   services.prowlarr = {
     enable = true;
-    openFirewall = true;
+    openFirewall = false;
   };
+
+  systemd.services.prowlarr = vpnOrderedService;
 
   services.pinchflat = {
     enable = true;
     user = "ned";
     group = "nas-users";
-    openFirewall = true;
+    openFirewall = false;
     mediaDir = "/mnt/jas/pinchflat/downloads";
     selfhosted = true;
   };
 
-  systemd.services.pinchflat.unitConfig.RequiresMountsFor = [ "/mnt/jas" ];
+  systemd.services.pinchflat = vpnOrderedService // {
+    unitConfig.RequiresMountsFor = [ "/mnt/jas" ];
+  };
 
   networking.wg-quick.interfaces.proton = {
     configFile = config.age.secrets."oscar-wireguard-config".path;
   };
 
+  networking.nftables = {
+    enable = true;
+    tables.vpn-killswitch = {
+      family = "inet";
+      content = ''
+        chain output {
+          type filter hook output priority filter; policy drop;
+
+          oifname "lo" accept comment "Allow loopback"
+          oifname "proton" accept comment "Allow tunneled traffic"
+
+          ip daddr ${config.homelab.network} accept comment "Allow direct homelab traffic"
+
+          ip daddr 255.255.255.255 udp sport 68 udp dport 67 accept comment "Allow DHCPv4"
+          ip6 daddr ff02::1:2 udp sport 546 udp dport 547 accept comment "Allow DHCPv6"
+          ip6 daddr fe80::/10 accept comment "Allow IPv6 link-local traffic"
+          ip6 daddr ff02::/16 meta l4proto ipv6-icmp accept comment "Allow IPv6 neighbor discovery"
+
+          meta l4proto udp meta mark 51820 accept comment "Allow WireGuard transport"
+
+          counter drop comment "Block traffic outside Proton"
+        }
+      '';
+    };
+  };
+
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 ]; # ssh
-    allowedUDPPorts = [ 53 ]; # dns
-
-    extraCommands = ''
-      PHYS_IF="ens18"
-
-      VPN_SERVER_RANGES=(
-        "79.127.145.0/24"
-      )
-
-      LOCAL_NETS=(
-        "${config.homelab.network}"
-      )
-
-      # local network traffic
-      for net in "''${LOCAL_NETS[@]}"; do
-        iptables -A INPUT -s "$net" -j ACCEPT
-        iptables -A OUTPUT -d "$net" -j ACCEPT
-      done
-
-      # traffic to/from ProtonVPN servers
-      for range in "''${VPN_SERVER_RANGES[@]}"; do
-        iptables -A INPUT -s "$range" -i "$PHYS_IF" -j ACCEPT
-        iptables -A OUTPUT -d "$range" -o "$PHYS_IF" -j ACCEPT
-      done
-
-      # block all other traffic
-      iptables -A INPUT -i "$PHYS_IF" -j REJECT
-      ip6tables -A INPUT -i "$PHYS_IF" -j REJECT
-      iptables -A OUTPUT -o "$PHYS_IF" -j REJECT
-      ip6tables -A OUTPUT -o "$PHYS_IF" -j REJECT
+    backend = "nftables";
+    extraInputRules = ''
+      iifname "${physicalInterface}" ip saddr ${config.homelab.network} tcp dport { 22, 5030, 8080, 8945, 9696 } accept comment "Allow Oscar services from homelab"
     '';
   };
 
+  systemd.services.dhcpcd = {
+    requires = [ "nftables.service" ];
+    after = [ "nftables.service" ];
+  };
 }

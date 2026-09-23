@@ -102,6 +102,10 @@ Dasha backs up application state daily to an encrypted Restic repository on a
 TrueNAS NFS dataset. See [`docs/dasha-backups.md`](docs/dasha-backups.md) for
 prerequisites, schedules, verification, and restore procedures.
 
+Oscar routes public IPv4 and IPv6 through Proton using a declarative nftables
+kill switch. See [`docs/oscar-networking.md`](docs/oscar-networking.md) for the
+access policy and deployment tests.
+
 ## Useful Commands
 
 Check and format the flake:
