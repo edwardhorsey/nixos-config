@@ -8,7 +8,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./local.nix
     ../../modules/base.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
@@ -46,12 +45,12 @@
   ];
 
   fileSystems."/mnt/jas" = {
-    device = "${config.sharedVars.nasIp}:/mnt/JAS/media/media";
+    device = "${config.homelab.nasIp}:/mnt/JAS/media/media";
     fsType = "nfs";
   };
 
   fileSystems."/mnt/music" = {
-    device = "${config.sharedVars.nasIp}:/mnt/JAS/docs/music";
+    device = "${config.homelab.nasIp}:/mnt/JAS/docs/music";
     fsType = "nfs";
   };
 
@@ -223,7 +222,7 @@
       )
 
       LOCAL_NETS=(
-        ${lib.concatStringsSep "\n    " (map (net: "\"${net}\"") config.sharedVars.localNets)}
+        "${config.homelab.network}"
       )
 
       # local network traffic

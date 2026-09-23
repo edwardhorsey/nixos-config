@@ -60,8 +60,6 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 
 ## How It Works
 
-The `local.nix` files contain machine-specific values (such as IP addresses) and are intentionally ignored by Git. Copy the relevant `local-example.nix` as a starting point, then supply your own values locally. Do not commit private configuration.
-
 The setup process for the VM hosts is documented in
 [Create a NixOS VM on Proxmox](https://www.edwardhorsey.net/blog/create-a-nixos-vm-on-proxmox/).
 
@@ -77,10 +75,10 @@ cd ~/nix-config
 Build and activate a host configuration:
 
 ```bash
-sudo nixos-rebuild switch --flake path:.#adriana
-sudo nixos-rebuild switch --flake path:.#dasha
+sudo nixos-rebuild switch --flake .#adriana
+sudo nixos-rebuild switch --flake .#dasha
 sudo nixos-rebuild switch --flake .#donato
-sudo nixos-rebuild switch --flake path:.#oscar
+sudo nixos-rebuild switch --flake .#oscar
 sudo nixos-rebuild switch --flake .#t14
 ```
 

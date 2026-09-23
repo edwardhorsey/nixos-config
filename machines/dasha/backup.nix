@@ -119,11 +119,6 @@ let
   '';
 in
 {
-  options.sharedVars.nasIp = lib.mkOption {
-    type = lib.types.str;
-    description = "NAS IP address used for Dasha backups";
-  };
-
   config = {
     age.secrets."dasha-restic-password" = {
       file = ../../secrets/dasha-restic-password.age;
@@ -133,7 +128,7 @@ in
     boot.supportedFilesystems = [ "nfs" ];
 
     fileSystems.${mountPoint} = {
-      device = "${config.sharedVars.nasIp}:/mnt/JAS/backups/dasha";
+      device = "${config.homelab.nasIp}:/mnt/JAS/backups/dasha";
       fsType = "nfs";
       options = [
         "nfsvers=4.2"

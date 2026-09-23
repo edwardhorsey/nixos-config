@@ -6,6 +6,8 @@
 }:
 
 {
+  imports = [ ./homelab-network.nix ];
+
   nixpkgs.config.allowUnfree = true;
 
   # Common settings shared by all hosts

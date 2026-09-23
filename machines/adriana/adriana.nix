@@ -8,7 +8,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./local.nix
     ../../modules/base.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
@@ -33,7 +32,7 @@
   ];
 
   fileSystems."/mnt/jas" = {
-    device = "//${config.sharedVars.nasIp}/media";
+    device = "//${config.homelab.nasIp}/media";
     fsType = "cifs";
     options = [
       "credentials=${config.age.secrets.adriana-media-credentials.path}"
@@ -44,7 +43,7 @@
   };
 
   fileSystems."/mnt/photos" = {
-    device = "//${config.sharedVars.nasIp}/photos";
+    device = "//${config.homelab.nasIp}/photos";
     fsType = "cifs";
     options = [
       "credentials=${config.age.secrets.adriana-media-credentials.path}"

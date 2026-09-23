@@ -12,7 +12,6 @@ These instructions apply to the whole repository. If a more specific `AGENTS.md`
 - `flake.lock`: pinned revisions for all flake inputs. Keep it committed and update it deliberately.
 - `modules/`: shared NixOS modules used by multiple hosts.
 - `machines/<host>/`: host entry point and generated hardware configuration.
-- `machines/*/local.nix`: private, machine-local configuration. These files are intentionally ignored by Git and may be required to evaluate a host.
 - `secrets.nix`: agenix recipient metadata. It contains public keys, not secret values.
 - `secrets/*.age`: encrypted agenix secrets. Never decrypt or expose their contents in logs, patches, or the Nix store.
 - `README.md`: user-facing host inventory and operational notes.
@@ -21,10 +20,10 @@ These instructions apply to the whole repository. If a more specific `AGENTS.md`
 
 All hosts target `x86_64-linux`.
 
-- `adriana`: Audiobookshelf and Immich; uses a private `local.nix` and agenix.
-- `dasha`: Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses a private `local.nix` and agenix.
-- `donato`: Caddy and Tailscale; no ignored `local.nix` import.
-- `oscar`: media and download services, NAS mounts, and WireGuard; uses a private `local.nix` and agenix. It follows `nixpkgs-unstable`.
+- `adriana`: Audiobookshelf and Immich; uses agenix.
+- `dasha`: Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses agenix.
+- `donato`: Caddy and Tailscale.
+- `oscar`: media and download services, NAS mounts, and WireGuard; uses agenix. It follows `nixpkgs-unstable`.
 - `t14`: desktop/laptop configuration with Cosmic, desktop applications, Tailscale, and Syncthing.
 
 ## Nix Conventions
@@ -40,7 +39,7 @@ All hosts target `x86_64-linux`.
 
 ## Secrets and Safety
 
-- Never put plaintext credentials, tokens, private keys, passwords, or private host details in tracked files.
+- Never put plaintext credentials, tokens, private keys, passwords, or unapproved private host details in tracked files.
 - Do not read an `.age` file into Nix with `builtins.readFile` or interpolate decrypted content into a derivation. Reference runtime paths such as `config.age.secrets.<name>.path` instead.
 - Do not create, edit, decrypt, rekey, rotate, or otherwise manage agenix secrets. The user creates and maintains encrypted secrets with agenix on one of their machines.
 - When a secret is added or renamed, the agent may update the corresponding tracked metadata and host declaration, but must leave secret creation and rekeying to the user.
@@ -72,7 +71,7 @@ The machine editing this repository may or may not have Nix installed or a `/nix
    nix flake check
    ```
 
-4. Do not build a host unless the user explicitly asks for a host build. If evaluation requires an ignored `local.nix` that is unavailable, report that limitation rather than creating a guessed file or attempting a substitute host build.
+4. Do not build a host unless the user explicitly asks for a host build.
 5. Review `git diff` and `git status`. Confirm that only intended files changed and that no plaintext secret or `result` link is included.
 
 Deployment commands are documented for the user's reference only. Agents must not run `nixos-rebuild switch`, `--target-host`, or other deployment commands. This repository does not define a deployment tool or a CI pipeline.
