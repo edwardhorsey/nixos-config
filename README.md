@@ -106,6 +106,9 @@ Oscar routes public IPv4 and IPv6 through Proton using a declarative nftables
 kill switch. See [`docs/oscar-networking.md`](docs/oscar-networking.md) for the
 access policy and deployment tests.
 
+Dasha's OCI images are pinned by digest. When updating flake inputs, also check
+whether pinned container tags and digests should be updated deliberately.
+
 ## Useful Commands
 
 Check and format the flake:

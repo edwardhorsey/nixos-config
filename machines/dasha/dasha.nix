@@ -66,13 +66,12 @@
   ];
 
   virtualisation.oci-containers.containers.baikal = {
-    image = "ckulka/baikal:nginx";
+    image = "ckulka/baikal:nginx@sha256:1a901125d121a3e414cda87c617bd322c57ae86b9d2aedbff7b3a7ac84bb23aa";
     ports = [ "8002:80" ];
     volumes = [
       "/var/lib/container-data/baikal/config:/var/www/baikal/config"
       "/var/lib/container-data/baikal/data:/var/www/baikal/Specific"
     ];
-    extraOptions = [ "--name=baikal" ];
   };
 
   systemd.services.baikal-backup = {
@@ -108,7 +107,7 @@
   };
 
   virtualisation.oci-containers.containers.gitea = {
-    image = "gitea/gitea:1.26";
+    image = "gitea/gitea:1.26@sha256:8e25c717b8f748445e15ec46e0390f577cb628101184cb0a150d1dae126c1f39";
     ports = [
       "3000:3000"
       "222:22"
@@ -122,7 +121,6 @@
       USER_UID = "1000";
       USER_GID = "1000";
     };
-    extraOptions = [ "--pull=newer" ];
   };
 
   # Will throw if the dirs don't exist
