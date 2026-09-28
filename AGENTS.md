@@ -22,7 +22,7 @@ All hosts target `x86_64-linux`.
 
 - `adriana`: Audiobookshelf and Immich; uses agenix.
 - `dasha`: Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses agenix.
-- `donato`: Caddy and Tailscale.
+- `donato`: native Caddy with declarative reverse-proxy routes and Tailscale; uses agenix.
 - `oscar`: media and download services, NAS mounts, WireGuard, and a declarative nftables kill switch; uses agenix. It follows `nixpkgs-unstable`.
 - `t14`: desktop/laptop configuration with Cosmic, desktop applications, Tailscale, and Syncthing.
 

@@ -41,6 +41,7 @@
         system = "x86_64-linux";
         modules = [
           ./machines/donato/donato.nix
+          agenix.nixosModules.default
         ];
       };
 
