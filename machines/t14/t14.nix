@@ -69,6 +69,7 @@
     opencode
     freetube
     ut1999
+    kdePackages.gwenview
   ];
 
   services.gnome.gnome-keyring = {
