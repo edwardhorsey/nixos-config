@@ -48,7 +48,9 @@ in
           client_ip {env.NAMECHEAP_CLIENT_IP}
         }
 
-        resolvers 9.9.9.9
+        propagation_delay 2m
+        propagation_timeout 10m
+        resolvers 1.1.1.1 1.0.0.1
       }
 
       @homeassistant host home.watta.gdn
