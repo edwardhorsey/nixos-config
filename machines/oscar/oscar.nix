@@ -73,7 +73,6 @@ in
     enable = true;
     user = "ned";
     group = "nas-users";
-    openFirewall = false;
     configFile = null;
     allowConfigWrite = false;
     secretFiles = [ config.age.secrets."oscar-sabnzbd-config".path ];
@@ -166,7 +165,6 @@ in
 
   services.slskd = {
     enable = true;
-    openFirewall = false;
     user = "ned";
     group = "nas-users";
     domain = null;
@@ -204,7 +202,6 @@ in
 
   services.prowlarr = {
     enable = true;
-    openFirewall = false;
   };
 
   systemd.services.prowlarr = vpnOrderedService;
@@ -213,7 +210,6 @@ in
     enable = true;
     user = "ned";
     group = "nas-users";
-    openFirewall = false;
     mediaDir = "/mnt/jas/pinchflat/downloads";
     selfhosted = true;
   };
@@ -255,9 +251,13 @@ in
   networking.firewall = {
     enable = true;
     backend = "nftables";
-    extraInputRules = ''
-      iifname "${physicalInterface}" ip saddr ${config.homelab.network} tcp dport { 22, 5030, 8080, 8945, 9696 } accept comment "Allow Oscar services from homelab"
-    '';
+    interfaces.${physicalInterface}.allowedTCPPorts = [
+      22
+      5030
+      8080
+      8945
+      9696
+    ];
   };
 
   systemd.services.dhcpcd = {

@@ -97,16 +97,20 @@
     "d /var/lib/container-data/gitea/data 0755 root root -"
   ];
 
-  networking.firewall.allowedTCPPorts = [
-    3001 # uptime kuma
-    8081 # freshrss
-    8384
-    8090 # beszel hub
-    22000
-  ];
-
-  networking.firewall.allowedUDPPorts = [
-    22000
-    21027
-  ];
+  networking.firewall.interfaces.ens18 = {
+    allowedTCPPorts = [
+      222
+      3000
+      3001
+      8002
+      8081
+      8090
+      8384
+      22000
+    ];
+    allowedUDPPorts = [
+      22000
+      21027
+    ];
+  };
 }

@@ -37,7 +37,6 @@ in
     enable = true;
     package = caddyWithNamecheap;
     environmentFile = config.age.secrets."donato-namecheap-env".path;
-    openFirewall = true;
 
     virtualHosts."*.watta.gdn".extraConfig = ''
       tls {
@@ -138,6 +137,13 @@ in
         reverse_proxy 192.168.233.246:3001
       }
 
+      @syncthing host syncthing.watta.gdn
+      handle @syncthing {
+        reverse_proxy 192.168.233.246:8384 {
+          header_up Host localhost
+        }
+      }
+
       handle {
         respond "That's not a page!" 404
       }
@@ -147,4 +153,21 @@ in
   systemd.services.caddy.restartTriggers = [
     config.age.secrets."donato-namecheap-env".file
   ];
+
+  networking.firewall.interfaces = {
+    ens18 = {
+      allowedTCPPorts = [
+        80
+        443
+      ];
+      allowedUDPPorts = [ 443 ];
+    };
+    tailscale0 = {
+      allowedTCPPorts = [
+        80
+        443
+      ];
+      allowedUDPPorts = [ 443 ];
+    };
+  };
 }
