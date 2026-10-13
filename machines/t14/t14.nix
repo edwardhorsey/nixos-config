@@ -62,6 +62,7 @@
     nixfmt
     signal-desktop
     kdePackages.krdc
+    tigervnc
     flameshot
     ghostty
     ente-auth
