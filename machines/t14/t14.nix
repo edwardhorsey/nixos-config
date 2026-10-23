@@ -69,6 +69,7 @@
     libreoffice
     opencode
     freetube
+    lutris
     ut1999
     kdePackages.gwenview
   ];
