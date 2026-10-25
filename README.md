@@ -53,7 +53,6 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 | Icon | Name | Description | Category |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/beets.svg" width="32" height="32" alt="Beets"> | Beets | Music library manager and tagger | Media |
-| <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/pinchflat.png" width="32" height="32" alt="Pinchflat"> | Pinchflat | YouTube media manager | Downloads |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prowlarr.svg" width="32" height="32" alt="Prowlarr"> | Prowlarr | Indexer manager | Arr |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/sabnzbd.svg" width="32" height="32" alt="SABnzbd"> | SABnzbd | Binary newsreader | Downloads |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/slskd.svg" width="32" height="32" alt="slskd"> | slskd | Client-server Soulseek application | Downloads |

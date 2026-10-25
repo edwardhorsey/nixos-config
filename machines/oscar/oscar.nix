@@ -206,18 +206,6 @@ in
 
   systemd.services.prowlarr = vpnOrderedService;
 
-  services.pinchflat = {
-    enable = true;
-    user = "ned";
-    group = "nas-users";
-    mediaDir = "/mnt/jas/pinchflat/downloads";
-    selfhosted = true;
-  };
-
-  systemd.services.pinchflat = vpnOrderedService // {
-    unitConfig.RequiresMountsFor = [ "/mnt/jas" ];
-  };
-
   networking.wg-quick.interfaces.proton = {
     configFile = config.age.secrets."oscar-wireguard-config".path;
   };
@@ -255,7 +243,6 @@ in
       22
       5030
       8080
-      8945
       9696
     ];
   };

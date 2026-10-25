@@ -92,11 +92,6 @@ in
         reverse_proxy 192.168.233.242:2283
       }
 
-      @pinchflat host yt.watta.gdn
-      handle @pinchflat {
-        reverse_proxy 192.168.233.244:8945
-      }
-
       @prowlarr host search.watta.gdn
       handle @prowlarr {
         reverse_proxy 192.168.233.244:9696
