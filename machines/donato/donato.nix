@@ -7,7 +7,7 @@
 let
   caddyWithNamecheap = pkgs.caddy.withPlugins {
     plugins = [ "github.com/caddy-dns/namecheap@v1.0.0" ];
-    hash = "sha256-hJNEgVIAFrN11E+eL6MdBqRa/P9ExNH8LDLLApsAnBQ=";
+    hash = "sha256-cT9+tE+67/C1wcNwk12DKh0qchD5V0ouAXkcScNRFHo=";
   };
 in
 {
