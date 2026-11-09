@@ -57,6 +57,11 @@ in
         reverse_proxy 192.168.233.130:8123
       }
 
+      @hermes host hermes.watta.gdn
+      handle @hermes {
+        reverse_proxy 192.168.233.131:9119
+      }
+
       @adguard host ads.watta.gdn
       handle @adguard {
         reverse_proxy 192.168.233.133
