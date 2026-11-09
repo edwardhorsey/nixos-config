@@ -15,6 +15,7 @@
       publicip = "echo -n 'v4: '; curl -4 -s ifconfig.co; echo -n 'v6: '; curl -6 -s ifconfig.co || echo unavailable";
       gp = "git pull";
       gs = "git status";
+      cf = "cd ~/nix-config";
     };
     promptInit = ''
       PROMPT="%F{blue}%n%f@%F{blue}%m%f %F{cyan}%~%f "
