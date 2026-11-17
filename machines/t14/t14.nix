@@ -68,6 +68,7 @@
     ente-auth
     libreoffice
     opencode
+    wl-clipboard
     freetube
     lutris
     ut1999
