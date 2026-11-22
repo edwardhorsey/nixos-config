@@ -53,6 +53,13 @@ in
     cifs-utils
   ];
 
+  system.activationScripts.oscarImport = {
+    deps = [ "users" ];
+    text = ''
+      ${pkgs.coreutils}/bin/install -T -m 0755 -o ned -g users ${./import.sh} /home/ned/import.sh
+    '';
+  };
+
   fileSystems."/mnt/jas" = {
     device = "${config.homelab.nasIp}:/mnt/JAS/media/media";
     fsType = "nfs";
