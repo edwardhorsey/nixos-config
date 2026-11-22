@@ -68,6 +68,7 @@
     ente-auth
     libreoffice
     opencode
+    opencode-desktop
     wl-clipboard
     freetube
     lutris
