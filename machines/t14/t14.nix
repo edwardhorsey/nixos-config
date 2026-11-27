@@ -70,6 +70,7 @@
     opencode
     opencode-desktop
     wl-clipboard
+    wireguard-tools
     freetube
     lutris
     ut1999
