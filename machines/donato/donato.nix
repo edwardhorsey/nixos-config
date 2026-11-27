@@ -28,11 +28,6 @@ in
   };
   age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
-  services.tailscale = {
-    enable = true;
-    extraDaemonFlags = [ "--no-logs-no-support" ];
-  };
-
   services.caddy = {
     enable = true;
     package = caddyWithNamecheap;
@@ -154,20 +149,11 @@ in
     config.age.secrets."donato-namecheap-env".file
   ];
 
-  networking.firewall.interfaces = {
-    ens18 = {
-      allowedTCPPorts = [
-        80
-        443
-      ];
-      allowedUDPPorts = [ 443 ];
-    };
-    tailscale0 = {
-      allowedTCPPorts = [
-        80
-        443
-      ];
-      allowedUDPPorts = [ 443 ];
-    };
+  networking.firewall.interfaces.ens18 = {
+    allowedTCPPorts = [
+      80
+      443
+    ];
+    allowedUDPPorts = [ 443 ];
   };
 }

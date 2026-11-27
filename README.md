@@ -17,9 +17,9 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 | --- | --- | --- |
 | `adriana` | Audiobookshelf and Immich | Stable |
 | `dasha` | Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, and Gitea | Stable |
-| `donato` | Caddy and Tailscale | Stable |
+| `donato` | Caddy reverse proxy | Stable |
 | `oscar` | Media and download services, NAS mounts, and WireGuard | Unstable |
-| `t14` | Desktop/laptop configuration with Cosmic, applications, Tailscale, and Syncthing | Stable |
+| `t14` | Desktop/laptop configuration with Cosmic, applications, and Syncthing | Stable |
 
 ### Service Inventory
 
@@ -46,7 +46,6 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 | Icon | Name | Description | Category |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/caddy.svg" width="32" height="32" alt="Caddy"> | Caddy | Web server with automatic HTTPS | Services |
-| <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/tailscale.svg" width="32" height="32" alt="Tailscale"> | Tailscale | Zero-configuration VPN mesh network | Networking |
 
 #### `oscar`
 
