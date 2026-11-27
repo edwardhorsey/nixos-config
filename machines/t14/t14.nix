@@ -68,7 +68,6 @@
     ente-auth
     libreoffice
     opencode
-    opencode-desktop
     wl-clipboard
     wireguard-tools
     freetube
