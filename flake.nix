@@ -37,14 +37,6 @@
         ];
       };
 
-      nixosConfigurations.donato = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./machines/donato/donato.nix
-          agenix.nixosModules.default
-        ];
-      };
-
       nixosConfigurations.oscar = nixpkgsUnstable.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [

@@ -11,27 +11,15 @@ let
   };
 in
 {
-  imports = [
-    ./hardware-configuration.nix
-    ../../modules/base.nix
-    ../../modules/zsh.nix
-    ../../modules/ned-user.nix
-  ];
-
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-  networking.hostName = "donato";
-
-  age.secrets."donato-namecheap-env" = {
-    file = ../../secrets/donato-namecheap-env.age;
+  age.secrets.dasha-namecheap-env = {
+    file = ../../secrets/dasha-namecheap-env.age;
     mode = "0400";
   };
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
   services.caddy = {
     enable = true;
     package = caddyWithNamecheap;
-    environmentFile = config.age.secrets."donato-namecheap-env".path;
+    environmentFile = config.age.secrets.dasha-namecheap-env.path;
 
     virtualHosts."*.watta.gdn".extraConfig = ''
       tls {
@@ -146,14 +134,6 @@ in
   };
 
   systemd.services.caddy.restartTriggers = [
-    config.age.secrets."donato-namecheap-env".file
+    config.age.secrets.dasha-namecheap-env.file
   ];
-
-  networking.firewall.interfaces.ens18 = {
-    allowedTCPPorts = [
-      80
-      443
-    ];
-    allowedUDPPorts = [ 443 ];
-  };
 }

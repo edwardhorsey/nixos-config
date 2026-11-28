@@ -15,14 +15,14 @@ These instructions apply to the whole repository. If a more specific `AGENTS.md`
 - `secrets.nix`: agenix recipient metadata. It contains public keys, not secret values.
 - `secrets/*.age`: encrypted agenix secrets. Never decrypt or expose their contents in logs, patches, or the Nix store.
 - `README.md`: user-facing host inventory and operational notes.
+- Do not add cutover or migration instructions to repository docs. Give any one-off steps in the response instead.
 
 ## Current Hosts
 
 All hosts target `x86_64-linux`.
 
 - `adriana`: Audiobookshelf and Immich; uses agenix.
-- `dasha`: Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses agenix.
-- `donato`: native Caddy with declarative reverse-proxy routes; uses agenix.
+- `dasha`: Caddy, Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses agenix.
 - `oscar`: media and download services, NAS mounts, WireGuard, and a declarative nftables kill switch; uses agenix. It follows `nixpkgs-unstable`.
 - `t14`: desktop/laptop configuration with Cosmic, desktop applications, and Syncthing.
 

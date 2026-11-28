@@ -7,6 +7,7 @@
   imports = [
     ./hardware-configuration.nix
     ./backup.nix
+    ./caddy.nix
     ../../modules/base.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
@@ -99,7 +100,9 @@
 
   networking.firewall.interfaces.ens18 = {
     allowedTCPPorts = [
+      80
       222
+      443
       3000
       3001
       8002
@@ -109,6 +112,7 @@
       22000
     ];
     allowedUDPPorts = [
+      443
       22000
       21027
     ];

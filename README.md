@@ -16,8 +16,7 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 | Host | Role | Nixpkgs channel |
 | --- | --- | --- |
 | `adriana` | Audiobookshelf and Immich | Stable |
-| `dasha` | Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, and Gitea | Stable |
-| `donato` | Caddy reverse proxy | Stable |
+| `dasha` | Caddy reverse proxy, Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, and Gitea | Stable |
 | `oscar` | Media and download services, NAS mounts, and WireGuard | Unstable |
 | `t14` | Desktop/laptop configuration with Cosmic, applications, and Syncthing | Stable |
 
@@ -34,18 +33,13 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 
 | Icon | Name | Description | Category |
 | --- | --- | --- | --- |
+| <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/caddy.svg" width="32" height="32" alt="Caddy"> | Caddy | Web server with automatic HTTPS | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/baikal.svg" width="32" height="32" alt="Baikal"> | Baikal | CalDAV and CardDAV server | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/beszel.svg" width="32" height="32" alt="Beszel"> | Beszel | Lightweight server monitoring | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/freshrss.svg" width="32" height="32" alt="FreshRSS"> | FreshRSS | Self-hosted RSS and Atom feed aggregator | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/gitea.svg" width="32" height="32" alt="Gitea"> | Gitea | Self-hosted Git service | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/syncthing.svg" width="32" height="32" alt="Syncthing"> | Syncthing | Continuous file synchronization | Services |
 | <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/uptime-kuma.svg" width="32" height="32" alt="Uptime Kuma"> | Uptime Kuma | Service monitoring tool | Services |
-
-#### `donato`
-
-| Icon | Name | Description | Category |
-| --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/svg/caddy.svg" width="32" height="32" alt="Caddy"> | Caddy | Web server with automatic HTTPS | Services |
 
 #### `oscar`
 
@@ -75,7 +69,6 @@ Build and activate a host configuration:
 ```bash
 sudo nixos-rebuild switch --flake .#adriana
 sudo nixos-rebuild switch --flake .#dasha
-sudo nixos-rebuild switch --flake .#donato
 sudo nixos-rebuild switch --flake .#oscar
 sudo nixos-rebuild switch --flake .#t14
 ```
@@ -132,5 +125,4 @@ nix-collect-garbage
 
 - [Adriana Lopez](https://soundcloud.com/adrianalopez)
 - [Dasha Rush](https://soundcloud.com/dasha-rush)
-- [Donato Dozzy](https://soundcloud.com/donato-dozzy)
 - [Oscar Mulero](https://soundcloud.com/oscarmulero)
