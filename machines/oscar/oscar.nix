@@ -89,7 +89,7 @@ in
         download_dir = "/mnt/jas/downloads/sabnzbd/incomplete";
         complete_dir = "/mnt/jas/downloads/sabnzbd/complete";
         host_whitelist = "usenet.watta.gdn";
-        local_ranges = config.homelab.network;
+        local_ranges = "${config.homelab.network}, 10.12.2.0/24";
         config_lock = true;
         # nixpkgs pins this to 4, but sabnzbd 5.x has 5 config conversions.
         # Without this, conversion 5 runs at every start, marks the read-only
