@@ -86,7 +86,7 @@ in
     settings = {
       misc = {
         host = "0.0.0.0";
-        download_dir = "/mnt/jas/downloads/sabnzbd/incomplete";
+        download_dir = "/var/lib/${config.services.sabnzbd.stateDir}/incomplete";
         complete_dir = "/mnt/jas/downloads/sabnzbd/complete";
         host_whitelist = "usenet.watta.gdn";
         local_ranges = "${config.homelab.network}, 10.12.2.0/24";
