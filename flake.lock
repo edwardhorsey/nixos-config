@@ -70,7 +70,24 @@
       "inputs": {
         "agenix": "agenix",
         "nixpkgs": "nixpkgs_2",
-        "nixpkgsUnstable": "nixpkgsUnstable"
+        "nixpkgsUnstable": "nixpkgsUnstable",
+        "secrets": "secrets"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797115793,
+        "narHash": "sha256-Obc1bdghgwTFf1/awMSdnhXb/eW3UynXzBJlqjKSd84=",
+        "ref": "refs/heads/main",
+        "rev": "d56dd6198bf925e297d050107d57fc1ad05052e6",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@git.watta.gdn:222/ned/nixos-secrets.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@git.watta.gdn:222/ned/nixos-secrets.git"
       }
     }
   },
