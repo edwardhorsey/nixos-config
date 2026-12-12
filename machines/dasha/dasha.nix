@@ -1,5 +1,6 @@
 {
   config,
+  secrets,
   ...
 }:
 
@@ -9,6 +10,7 @@
     ./backup.nix
     ./caddy.nix
     ../../modules/base.nix
+    ../../modules/gitea-secrets-ssh.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
   ];
@@ -18,7 +20,7 @@
   networking.hostName = "dasha";
 
   age.secrets."dasha-freshrss-password" = {
-    file = ../../secrets/dasha-freshrss-password.age;
+    file = "${secrets}/secrets/dasha-freshrss-password.age";
     owner = "freshrss";
     mode = "0400";
   };

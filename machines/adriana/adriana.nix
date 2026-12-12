@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  secrets,
   ...
 }:
 
@@ -9,11 +10,12 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/base.nix
+    ../../modules/gitea-secrets-ssh.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
   ];
 
-  age.secrets.adriana-media-credentials.file = ../../secrets/adriana-media-credentials.age;
+  age.secrets.adriana-media-credentials.file = "${secrets}/secrets/adriana-media-credentials.age";
   age.identityPaths = [
     "/etc/ssh/ssh_host_ned_ed25519_key"
   ];

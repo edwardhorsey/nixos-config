@@ -76,14 +76,17 @@ sudo nixos-rebuild switch --flake .#t14
 ## Secrets
 
 Secrets are encrypted with [agenix](https://github.com/ryantm/agenix). The
-tracked `secrets.nix` file contains recipient metadata, while encrypted
-`.age` files contain the secret data.
+private `ned/nixos-secrets` repository on Gitea holds the `secrets.nix` recipient
+rules and the encrypted files under `secrets/`. NixOS gets the encrypted files
+through the `secrets` flake input. The account that fetches flake inputs needs
+SSH read access to that repo.
 
-To create or edit an encrypted secret, add its recipient entry to
-`secrets.nix` and run agenix locally:
+To create or edit an encrypted secret, use your local checkout of the private
+repository. Add its recipient entry to `secrets.nix` and run agenix from the
+repository root:
 
 ```bash
-EDITOR=vim nix run github:ryantm/agenix -- -e <secret-name>.age
+EDITOR=vim nix run github:ryantm/agenix -- -e secrets/<secret-name>.age
 ```
 Secret creation, rekeying, and identity management are intentionally manual operations.
 

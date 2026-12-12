@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  secrets,
   ...
 }:
 
@@ -121,7 +122,7 @@ in
 {
   config = {
     age.secrets."dasha-restic-password" = {
-      file = ../../secrets/dasha-restic-password.age;
+      file = "${secrets}/secrets/dasha-restic-password.age";
       mode = "0400";
     };
 

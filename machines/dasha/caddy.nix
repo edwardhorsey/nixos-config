@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  secrets,
   ...
 }:
 
@@ -12,7 +13,7 @@ let
 in
 {
   age.secrets.dasha-namecheap-env = {
-    file = ../../secrets/dasha-namecheap-env.age;
+    file = "${secrets}/secrets/dasha-namecheap-env.age";
     mode = "0400";
   };
 

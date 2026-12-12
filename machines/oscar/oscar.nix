@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  secrets,
   ...
 }:
 
@@ -17,24 +18,25 @@ in
   imports = [
     ./hardware-configuration.nix
     ../../modules/base.nix
+    ../../modules/gitea-secrets-ssh.nix
     ../../modules/zsh.nix
     ../../modules/ned-user.nix
   ];
 
   age.secrets."oscar-slskd-config" = {
-    file = ../../secrets/oscar-slskd-config.age;
+    file = "${secrets}/secrets/oscar-slskd-config.age";
     owner = "ned";
     mode = "0400";
   };
 
   age.secrets."oscar-sabnzbd-config" = {
-    file = ../../secrets/oscar-sabnzbd-config.age;
+    file = "${secrets}/secrets/oscar-sabnzbd-config.age";
     owner = "ned";
     mode = "0400";
   };
 
   age.secrets."oscar-wireguard-config" = {
-    file = ../../secrets/oscar-wireguard-config.age;
+    file = "${secrets}/secrets/oscar-wireguard-config.age";
     mode = "0400";
   };
 

@@ -5,6 +5,10 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     agenix.url = "github:ryantm/agenix";
+    secrets = {
+      url = "git+ssh://git@git.watta.gdn:222/ned/nixos-secrets.git";
+      flake = false;
+    };
   };
 
   outputs =
@@ -13,16 +17,21 @@
       nixpkgs,
       nixpkgsUnstable,
       agenix,
+      secrets,
       ...
     }@inputs:
     let
       forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.platforms.linux;
+      secretsArgs = {
+        secrets = secrets.outPath;
+      };
     in
     {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
       nixosConfigurations.adriana = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = secretsArgs;
         modules = [
           ./machines/adriana/adriana.nix
           agenix.nixosModules.default
@@ -31,6 +40,7 @@
 
       nixosConfigurations.dasha = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = secretsArgs;
         modules = [
           ./machines/dasha/dasha.nix
           agenix.nixosModules.default
@@ -39,6 +49,7 @@
 
       nixosConfigurations.oscar = nixpkgsUnstable.lib.nixosSystem {
         system = "x86_64-linux";
+        specialArgs = secretsArgs;
         modules = [
           ./machines/oscar/oscar.nix
           agenix.nixosModules.default
