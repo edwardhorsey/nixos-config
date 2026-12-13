@@ -36,8 +36,16 @@
     duf
     htop
     tree
-    git
   ];
+
+  programs.git = {
+    enable = true;
+    config = {
+      user.name = "Ned";
+      user.email = "wned@proton.me";
+      core.editor = "vim";
+    };
+  };
 
   programs.mtr.enable = true;
 }

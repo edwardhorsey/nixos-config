@@ -37,14 +37,6 @@
   programs._1password.enable = true;
   programs._1password-gui.enable = true;
   programs.steam.enable = true;
-  programs.git = {
-    enable = true;
-    config = {
-      user.name = "Ned";
-      user.email = "wned@proton.me";
-      core.editor = "vim";
-    };
-  };
   programs.thunderbird.enable = true;
   programs.tmux = {
     enable = true;
