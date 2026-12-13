@@ -12,8 +12,7 @@ These instructions apply to the whole repository. If a more specific `AGENTS.md`
 - `flake.lock`: pinned revisions for all flake inputs. Keep it committed and update it deliberately.
 - `modules/`: shared NixOS modules used by multiple hosts.
 - `machines/<host>/`: host entry point and generated hardware configuration.
-- `secrets.nix`: agenix recipient metadata. It contains public keys, not secret values.
-- `secrets/*.age`: encrypted agenix secrets. Never decrypt or expose their contents in logs, patches, or the Nix store.
+- The private Gitea `nixos-secrets` repository holds `secrets.nix` (agenix recipient public keys) and `secrets/*.age` (encrypted secrets). Do not add copies to this repository or expose secret contents in logs or patches.
 - `README.md`: user-facing host inventory and operational notes.
 - Do not add cutover or migration instructions to repository docs. Give any one-off steps in the response instead.
 
