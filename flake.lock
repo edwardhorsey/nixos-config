@@ -77,11 +77,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797156767,
-        "narHash": "sha256-15k0dpCk2tdv2ZS7pInHi7nKBzTLXpxgy3zboI4LptU=",
+        "lastModified": 1797161670,
+        "narHash": "sha256-iffJzPOrVuoDpY976ADJ8ls/ev50zFQ53nUzSyR2xi4=",
         "ref": "refs/heads/main",
-        "rev": "d4ead508e30c2409bf19e075182a8a25c26bd969",
-        "revCount": 2,
+        "rev": "16d3b0a7dfbc57e80a868bbc3ae258aeb941cf6c",
+        "revCount": 4,
         "type": "git",
         "url": "ssh://git@git.watta.gdn:222/ned/nixos-secrets.git"
       },
