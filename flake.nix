@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs2611.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     agenix.url = "github:ryantm/agenix";
     secrets = {
@@ -15,7 +16,7 @@
     {
       self,
       nixpkgs,
-      nixpkgsUnstable,
+      nixpkgs2611,
       agenix,
       secrets,
       ...
@@ -47,7 +48,7 @@
         ];
       };
 
-      nixosConfigurations.oscar = nixpkgsUnstable.lib.nixosSystem {
+      nixosConfigurations.oscar = nixpkgs2611.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = secretsArgs;
         modules = [

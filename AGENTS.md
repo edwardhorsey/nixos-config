@@ -22,7 +22,7 @@ All hosts target `x86_64-linux`.
 
 - `adriana`: Audiobookshelf and Immich; uses agenix.
 - `dasha`: Caddy, Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, Gitea, and Restic backups; uses agenix.
-- `oscar`: media and download services, NAS mounts, WireGuard, and a declarative nftables kill switch; uses agenix. It follows `nixpkgs-unstable`.
+- `oscar`: media and download services, NAS mounts, WireGuard, and a declarative nftables kill switch; uses agenix.
 - `t14`: desktop/laptop configuration with Cosmic, desktop applications, and Syncthing.
 
 ## Nix Conventions

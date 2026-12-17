@@ -17,7 +17,7 @@ The VM hosts run in a Proxmox cluster. They are all named DJs.
 | --- | --- | --- |
 | `adriana` | Audiobookshelf and Immich | Stable |
 | `dasha` | Caddy reverse proxy, Syncthing, Uptime Kuma, Beszel, Baikal, FreshRSS, and Gitea | Stable |
-| `oscar` | Media and download services behind WireGuard | Unstable |
+| `oscar` | Media and download services behind WireGuard | Stable (26.11) |
 | `t14` | Laptop configuration with Cosmic and day-to-day applications | Stable |
 
 ### Service Inventory
